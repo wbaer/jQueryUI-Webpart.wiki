@@ -11,3 +11,5 @@ Before you can use the configurable web part effects and interactions they need 
     }
 
 Save IJQueryUIWebPartProps.ts.
+
+To learn more about integrating a Property Pane refer to [https://dev.office.com/sharepoint/docs/spfx/web-parts/basics/integrate-with-property-pane](https://dev.office.com/sharepoint/docs/spfx/web-parts/basics/integrate-with-property-pane).
