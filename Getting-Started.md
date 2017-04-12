@@ -140,3 +140,57 @@ Next, immediately following the _getListData() method above, add the following p
       }
 
 Save JQueryUIWebpart.ts.
+
+## Render Lists Information
+
+Open the JQueryUIWebPart class.
+
+The SharePoint Workbench provides the flexibility to test web parts in a local environment and from a SharePoint site.  The SharePoint Framework supports this capability by helping you understand which environment your web part is running from using an EnvironmentType module.
+
+To use the module, you first need to import the Environment and the EnvironmentType modules from the `@microsoft/sp-core-library` bundle and add it to the import section at the top as shown in the following code:
+
+     import {
+       Environment,
+       EnvironmentType
+     } from '@microsoft/sp-core-library';
+
+Add the following private method inside the HelloWorldWebPart class to call the respective methods to retrieve List data:
+
+       private _renderListAsync(): void {
+         // Local environment
+         if (Environment.type === EnvironmentType.Local) {
+           this._getMockListData().then((response) => {
+             this._renderList(response.value);
+           });
+         }
+         else if (Environment.type == EnvironmentType.SharePoint || 
+                   Environment.type == EnvironmentType.ClassicSharePoint) {
+           this._getListData()
+             .then((response) => {
+               this._renderList(response.value);
+             });
+         }
+       }
+
+Save JQueryUIWebPart.ts.
+
+Now you need to render the list data with the value fetched from the REST API.
+
+Add the following private method inside the JQueryUIWebPart class:
+
+       private _renderList(items: ISPList[]): void {
+         let html: string = '';
+         items.forEach((item: ISPList) => {
+           html += `
+             <ul class="${styles.list}">
+                 <li class="${styles.listItem}">
+                     <span class="ms-font-l">${item.Title}</span>
+                 </li>
+             </ul>`;
+        });
+
+         const listContainer: Element = this.domElement.querySelector('#spListContainer');
+         listContainer.innerHTML = html;
+       }
+
+Save JQueryUIWebPart.ts.
