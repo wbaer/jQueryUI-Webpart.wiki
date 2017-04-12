@@ -342,22 +342,22 @@ To provide a set of configurable jQueryUI effects and interactions, add the foll
               };
             });
           });
-        return Promise.resolve();
-      }
+      return Promise.resolve();
+    }
 
-      protected get dataVersion(): Version {
-        return Version.parse('1.0');
-      }
+    protected get dataVersion(): Version {
+      return Version.parse('1.0');
+    }
 
-      // Set up core Property Pane options
-      protected getPropertyPaneConfiguration(): IPropertyPaneConfiguration {
-        return {
-          pages: [
-            {
-              header: {
-                description: strings.PropertyPaneDescription
-              },
-              groups: [
+    // Set up core Property Pane options
+    protected getPropertyPaneConfiguration(): IPropertyPaneConfiguration {
+      return {
+        pages: [
+          {
+            header: {
+              description: strings.PropertyPaneDescription
+            },
+            groups: [
     {
     groupName: strings.SharePointOptions,
         groupFields: [
