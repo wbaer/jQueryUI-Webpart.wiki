@@ -364,38 +364,39 @@ To provide a set of configurable jQueryUI effects and interactions, add the foll
             PropertyPaneDropdown('list', {
             label: 'List',
             options: this._dropdownOptions
-                       })
-                   ]  
-                 },  
-                {
-                  groupName: strings.JQueryOptions,
-                  groupFields: [
-                    PropertyPaneSlider('speed', {
-                      label: 'Animation Speed',
-                      min: 1,
-                      max: 500
+            })
+        ]
+    },
+    {
+        groupName: strings.JQueryOptions,
+            groupFields: [
+                PropertyPaneSlider('speed', {
+                    label: 'Animation Speed',
+                    min: 1,
+                    max: 500
                     }),
-                    PropertyPaneToggle('resize', {
-                      label: 'Resizable',
-                      onText: 'Enable',
-                      offText: 'Disable'
+                PropertyPaneToggle('resize', {
+                    label: 'Resizable',
+                    onText: 'Enable',
+                    offText: 'Disable'
                     }),
-                    PropertyPaneToggle('sort', {
-                      label: 'Sortable',
-                      onText: 'Enable',
-                      offText: 'Disable'
+                PropertyPaneToggle('sort', {
+                    label: 'Sortable',
+                    onText: 'Enable',
+                    offText: 'Disable'
                     })
-                  ]
-                }
-              ]
-            }
-          ]
-        };
-      }
-      // Set Property Pane settings to non-reactive
-      protected get disableReactivePropertyChanges(): boolean {
+                ]
+              }
+            ]
+          }
+        ]
+      };
+    }
+
+    // Set Property Pane settings to non-reactive
+    protected get disableReactivePropertyChanges(): boolean {
         return true;
-      }
+        }
     }
 
 Save and close JQueryUIWebPart.ts.
