@@ -5,3 +5,5 @@ This tutorial accompanies the jQueryUI Web Part sample code and is intended to e
 # Contents
 
 [Getting Started - Configure the Web Part](https://github.com/wbaer/jQueryUI-Webpart/wiki/Getting-Started---Configure-the-Web-Part)
+
+[https://github.com/wbaer/jQueryUI-Webpart/wiki/Getting-Started---Configure-Web-Part-Properties](Getting Started - Configure the Web Part Properties)
