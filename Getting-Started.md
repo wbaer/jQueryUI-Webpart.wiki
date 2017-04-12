@@ -36,9 +36,9 @@ Create a new base web part by running the Yeoman SharePoint Generator from the C
 
 * Accept the default No javascript web framework as the framework you would like to use and choose Enter.
 
-* Accept the default HelloWorld as your web part name and choose Enter.
+* Accept the default JQueryUI as your web part name and choose Enter.
 
-* Accept the default HelloWorld description as your web part description and choose Enter.
+* Accept the default JQueryUI description as your web part description and choose Enter.
 
 Yeoman will install the required dependencies and scaffold the solution files in addition to the jQueryUI web part.  Once complete the web part can be opened in a code editor.
 
@@ -46,7 +46,7 @@ Yeoman will install the required dependencies and scaffold the solution files in
 
 To work with SharePoint List data the jQueryUI web part needs to define a list model.  To retrieve the lists, you need two models.
 
-Open a code editor and navigate to src\webparts\jQueryUI\jQueryUIWebPart.ts and define the following interface models just above the jQueryWebPart class:
+Open a code editor and navigate to src\webparts\jQueryUI\JQueryUIWebPart.ts and define the following interface models just above the jQueryWebPart class:
 
      export interface ISPLists {
          value: ISPList[];
@@ -81,3 +81,23 @@ Copy the following code into MockHttpClient.ts:
              });
          }
      }
+
+## Implement an Http Client
+
+To use the MockHttpClient class in the JQueryUIWebPart class you will need to import the MockHttpClient module.
+
+To import the MockHttpClient module, open the JQueryUIWebPart.ts file and copy and paste the following code just below ''import { IHelloWorldWebPartProps }'' from './IJQueryUIWebPartProps';.
+
+     import MockHttpClient from './MockHttpClient';
+
+Next add the following private method that mocks the list retrieval inside the JQueryUIWebPart class.
+
+       private _getMockListData(): Promise<ISPLists> {
+         return MockHttpClient.get()
+           .then((data: ISPList[]) => {
+             var listData: ISPLists = { value: data };
+             return listData;
+           }) as Promise<ISPLists>;
+       }
+
+Save JQueryUIWebPart.ts
