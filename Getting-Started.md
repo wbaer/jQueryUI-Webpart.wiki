@@ -86,7 +86,7 @@ Copy the following code into MockHttpClient.ts:
 
 To use the MockHttpClient class in the JQueryUIWebPart class you will need to import the MockHttpClient module.
 
-To import the MockHttpClient module, open the JQueryUIWebPart.ts file and copy and paste the following code just below ''import { IHelloWorldWebPartProps }'' from './IJQueryUIWebPartProps';.
+To import the MockHttpClient module, open the JQueryUIWebPart.ts file and copy and paste the following code just below import `{ IHelloWorldWebPartProps }` from './IJQueryUIWebPartProps';.
 
      import MockHttpClient from './MockHttpClient';
 
