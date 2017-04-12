@@ -358,9 +358,9 @@ To provide a set of configurable jQueryUI effects and interactions, add the foll
                 description: strings.PropertyPaneDescription
               },
               groups: [
-                {  
-                  groupName: strings.SharePointOptions,  
-                  groupFields: [  
+                    {  
+                      groupName: strings.SharePointOptions,  
+                      groupFields: [  
                       PropertyPaneDropdown('list', {
                         label: 'List',
                         options: this._dropdownOptions
