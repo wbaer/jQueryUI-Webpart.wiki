@@ -311,7 +311,7 @@ To provide a set of configurable jQueryUI effects and interactions, add the foll
     } else {
       jQuery(this.domElement).children('#accordion').accordion(accordionOptions).sortable();
     }
-  }
+    }
 
 ## Apply a Stylesheet from jQueryUI.com
 
@@ -330,19 +330,19 @@ To provide a set of configurable jQueryUI effects and interactions, add the foll
 
 # Configure the Property Pane to host the Web Part Options
 
-      // Setup the Web Part Property Pane Dropdown options
-      private _dropdownOptions: IPropertyPaneDropdownOption[] = [];
-        public onInit<T>(): Promise<T> {
-          this._getLists()
-            .then((response) => {
-              this._dropdownOptions = response.value.map((list: ISPList) => {
-                return {
-                  key: list.Title,
-                  text: list.Title
-              };
-            });
+    // Setup the Web Part Property Pane Dropdown options
+    private _dropdownOptions: IPropertyPaneDropdownOption[] = [];
+      public onInit<T>(): Promise<T> {
+        this._getLists()
+          .then((response) => {
+            this._dropdownOptions = response.value.map((list: ISPList) => {
+              return {
+                key: list.Title,
+                text: list.Title
+            };
           });
-      return Promise.resolve();
+       });
+    return Promise.resolve();
     }
 
     protected get dataVersion(): Version {
