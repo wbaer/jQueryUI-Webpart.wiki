@@ -4,38 +4,40 @@
 
 In the Command Prompt (Windows) or Terminal (macOS) run:
 
-Windows
+**Windows**
 
      md jQueryUI-Webpart
 
-macOS
+**macOS**
 
      mkdir jQueryUI-Webpart
 
 In the Command Prompt or Terminal run the following command to navigate to the project directory created in the previous step:
 
-Windows
+**Windows**
 
      cd /Users/<user>/jQueryUI-Webpart
 
-macOS
+**macOS**
 
      cd /Users/<user>/jQueryUI-Webpart
 
 Create a new base web part by running the Yeoman SharePoint Generator from the Command Prompt or Terminal:
 
-Windows
+**Windows**
 
      yo @microsoft/sharepoint
 
-macOS
+**macOS**
 
      yo @microsoft/sharepoint
 
-NOTE
+**NOTE**
 
-Accept the default No javascript web framework as the framework you would like to use and choose Enter.
+* Accept the default No javascript web framework as the framework you would like to use and choose Enter.
 
-Accept the default HelloWorld as your web part name and choose Enter.
+* Accept the default HelloWorld as your web part name and choose Enter.
 
-Accept the default HelloWorld description as your web part description and choose Enter.
+* Accept the default HelloWorld description as your web part description and choose Enter.
+
+Yeoman will install the required dependencies and scaffold the solution files in addition to the jQueryUI web part.  Once complete the web part can be opened in a code editor.
