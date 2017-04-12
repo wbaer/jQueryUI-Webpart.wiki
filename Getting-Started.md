@@ -42,6 +42,54 @@ Create a new base web part by running the Yeoman SharePoint Generator from the C
 
 Yeoman will install the required dependencies and scaffold the solution files in addition to the jQueryUI web part.  Once complete the web part can be opened in a code editor.
 
+## Install jQuery and jQuery UI NPM Packages
+
+In the Command Prompt or Terminal, enter the following code  to install jQuery npm package:
+
+    npm install --save jquery
+
+Next , enter the following code to install jQueryUI npm package:
+
+    npm install --save jqueryui
+
+Install the typings for the project.  Beginning with TypeScript 2.0, you can use npm to install the necessary typings.
+
+In the Command Prompt or Terminal, enter the following code to install needed types:
+
+    npm install --save @types/jquery
+
+    npm install --save @types/jqueryui
+
+## Unbundle External Dependencies from Web Part Bundle
+
+By default, any dependencies you add are bundled into the web part bundle. In some cases, this is not ideal. You can choose to unbundle these dependencies from the web part bundle.
+
+In your code editor, open the file config\config.json.
+
+This file contains information about your bundle(s) and any external dependencies.
+
+The entries region contains the default bundle information - in this case, the jQuery web part bundle. When you add more web parts to your solution, you will see one entry per web part.
+
+    "entries": [
+      {
+        "entry": "./lib/webparts/jQuery/jQueryWebPart.js",
+        "manifest": "./src/webparts/jQuery/jQueryWebPart.manifest.json",
+        "outputPath": "./dist/j-query.bundle.js",
+      }
+    ]
+
+You can use the externals section contains the libraries that are not bundled with the default bundle.
+
+    "externals": {},
+
+To exclude jQuery and jQueryUI from the default bundle, add the modules to the externals section:
+
+    "jquery":"node_modules/jquery/dist/jquery.min.js",
+
+    "jqueryui":"node_modules/jqueryui/jquery-ui.min.js"
+
+Now when you build your project, jQuery and jQueryUI will not be bundled into your default web part bundle.
+
 # Connect the jQueryUI web part to SharePoint List Data
 
 To work with SharePoint List data the jQueryUI web part needs to define a list model.  To retrieve the lists, you need two models.
@@ -185,7 +233,20 @@ Add the following private method inside the HelloWorldWebPart class to call the 
 
 Save JQueryUIWebPart.ts.
 
-Now you need to render the list data with the value fetched from the REST API.
+## Import jQuery and jQueryUI
+
+At the top of the file, where you can find other imports, add the following imports:
+
+    import * as jQuery from 'jquery';
+
+    import 'jqueryui';
+
+Next, you'll load some external css files. To do that, use the module loader. Add the following import:
+import { SPComponentLoader } from `'@microsoft/sp-loader';`
+
+To load the jQueryUI styles, in the JQueryWebPart web part class, you'll need to add a constructor and use the newly imported SPComponentLoader documented later in this tutorial. 
+
+Now you need to render the List data with the value fetched from the REST API.
 
 Add the following private method inside the JQueryUIWebPart class:
 
