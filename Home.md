@@ -4,7 +4,9 @@ This tutorial accompanies the jQueryUI Web Part sample code and is intended to e
 
 The jQueryUI Accordion Widget Web Part that displays collapsible content panels for presenting SharePoint List information in a limited amount of space.
 
-For more information on how to build and use the jQueryUI Accordion Widget Web Part refer to README.
+![](https://msdnshared.blob.core.windows.net/media/2017/04/jQueryUIWebpart.png)
+
+For more information on how to build and use the jQueryUI Accordion Widget Web Part refer to [README](https://github.com/wbaer/jQueryUI-Webpart/blob/master/README.md).
 
 # Contents
 
