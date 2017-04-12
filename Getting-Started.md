@@ -132,12 +132,12 @@ The method uses the spHttpClient helper class and issues a get request. It uses 
 
 Next, immediately following the _getListData() method above, add the following private method to retrieve a List of Lists from SharePoint inside the JQueryUIWebPart class:
 
-      private _getLists(): Promise<ISPLists> {
-         return this.context.spHttpClient.get(this.context.pageContext.web.absoluteUrl + `/_api/web/lists?$filter=Hidden eq false`, SPHttpClient.configurations.v1)
-           .then((response: Response) => {
-           return response.json();
-         });
-      }
+     private _getLists(): Promise<ISPLists> {
+        return this.context.spHttpClient.get(this.context.pageContext.web.absoluteUrl + `/_api/web/lists?$filter=Hidden eq false`, SPHttpClient.configurations.v1)
+          .then((response: Response) => {
+          return response.json();
+        });
+     }
 
 Save JQueryUIWebpart.ts.
 
@@ -149,28 +149,39 @@ The SharePoint Workbench provides the flexibility to test web parts in a local e
 
 To use the module, you first need to import the Environment and the EnvironmentType modules from the `@microsoft/sp-core-library` bundle and add it to the import section at the top as shown in the following code:
 
-     import {
-       Environment,
-       EnvironmentType
-     } from '@microsoft/sp-core-library';
+    import {
+      Environment,
+      EnvironmentType
+    } from '@microsoft/sp-core-library';
 
 Add the following private method inside the HelloWorldWebPart class to call the respective methods to retrieve List data:
 
-       private _renderListAsync(): void {
-         // Local environment
-         if (Environment.type === EnvironmentType.Local) {
-           this._getMockListData().then((response) => {
-             this._renderList(response.value);
-           });
-         }
-         else if (Environment.type == EnvironmentType.SharePoint || 
-                   Environment.type == EnvironmentType.ClassicSharePoint) {
-           this._getListData()
-             .then((response) => {
-               this._renderList(response.value);
-             });
-         }
-       }
+    // Call methods for list data retrieval
+    private _renderListAsync(): void {
+    // Mock List data
+    if (Environment.type === EnvironmentType.Local) {
+      this._getMockListData().then((response) => {
+        this._renderList(response.value);
+      }); }
+      else {
+      const list: string = this.properties.list;
+      // Check if a list is selected
+      if (!list || list.toString == null) {
+        this.domElement.innerHTML = `
+        <div class="${styles.container}">
+              <span>${escape(this.properties.description)}</span>
+              <p>No list has been selected.  Open the tool pane and select a list.</p>
+        </div>
+        `;
+        return;
+      }
+
+      this._getListData()
+        .then((response) => {
+          this._renderList(response.value);
+        });
+      }
+    }
 
 Save JQueryUIWebPart.ts.
 
@@ -178,19 +189,43 @@ Now you need to render the list data with the value fetched from the REST API.
 
 Add the following private method inside the JQueryUIWebPart class:
 
-       private _renderList(items: ISPList[]): void {
-         let html: string = '';
-         items.forEach((item: ISPList) => {
-           html += `
-             <ul class="${styles.list}">
-                 <li class="${styles.listItem}">
-                     <span class="ms-font-l">${item.Title}</span>
-                 </li>
-             </ul>`;
-        });
+    // Render the list data with the values fetched from the REST API
+    private _renderList(items: ISPList[]): void {
+      // Clear the container for initial configuration
+      this.domElement.innerHTML = ``;
 
-         const listContainer: Element = this.domElement.querySelector('#spListContainer');
-         listContainer.innerHTML = html;
-       }
+      // Reset the Accordion to handle property changes
+      $('#accordion').remove();
+
+      // Set up html for the jQuery UI Accordion Widget to display collapsible content panels
+      // Learn more about the Accordion Widget at http://jqueryui.com/accordion/
+      let html: string = '';
+
+      html += `<div id='accordion'>`;
+
+      items.forEach((item: ISPList) => {
+          html += `
+          <div class='group'>
+            <h3>${item.Title}</h3>
+              <div>
+                  <p> ${item.Description} </p>
+              </div>
+          </div>`;
+      });
+
+      this.domElement.innerHTML += html;
+
+      html += `</div>`;
+
+      // Set up base Accordion options
+      const accordionOptions: JQueryUI.AccordionOptions = {
+        header: "> div > h3",
+        animate: this.properties.speed,
+        collapsible: true,
+        icons: {
+          header: 'ui-icon-circle-arrow-e',
+          activeHeader: 'ui-icon-circle-arrow-s'
+        }
+      };
 
 Save JQueryUIWebPart.ts.
