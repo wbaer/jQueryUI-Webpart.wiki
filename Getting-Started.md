@@ -32,6 +32,10 @@ macOS
 
      yo @microsoft/sharepoint
 
+NOTE
+
 Accept the default No javascript web framework as the framework you would like to use and choose Enter.
+
 Accept the default HelloWorld as your web part name and choose Enter.
+
 Accept the default HelloWorld description as your web part description and choose Enter.
