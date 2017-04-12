@@ -41,3 +41,20 @@ Create a new base web part by running the Yeoman SharePoint Generator from the C
 * Accept the default HelloWorld description as your web part description and choose Enter.
 
 Yeoman will install the required dependencies and scaffold the solution files in addition to the jQueryUI web part.  Once complete the web part can be opened in a code editor.
+
+# Connect the jQueryUI web part to SharePoint List Data
+
+To work with SharePoint List data the jQueryUI web part needs to define a list model.  To retrieve the lists, you need two models.
+
+Open a code editor and navigate to src\webparts\jQueryUI\jQueryUIWebPart.ts and define the following interface models just above the jQueryWebPart class:
+
+     export interface ISPLists {
+         value: ISPList[];
+     }
+
+     export interface ISPList {
+         Title: string;
+         Description: string;
+     }
+
+The ISPList interface holds the SharePoint list information the web part connects to.
