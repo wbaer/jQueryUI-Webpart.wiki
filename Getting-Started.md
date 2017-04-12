@@ -58,3 +58,26 @@ Open a code editor and navigate to src\webparts\jQueryUI\jQueryUIWebPart.ts and 
      }
 
 The ISPList interface holds the SharePoint list information the web part connects to.
+
+# Create an Http Client and Retrieve Lists from Mock Store
+
+To work with the jQueryUI web part in the local SharePoint Workbench you will need a mock store that returns mock data.
+
+Create a new file inside the src\webparts\jQueryUI folder named MockHttpClient.ts.
+
+Copy the following code into MockHttpClient.ts:
+
+     import { ISPList } from './jQueryUIWebPart';
+
+     export default class MockHttpClient  {
+
+         private static _items: ISPList[] = [{ Title: 'Mock List', Description: '1' },
+                                             { Title: 'Mock List 2', Description: '2' },
+                                             { Title: 'Mock List 3', Description: '3' }];
+    
+         public static get(): Promise<ISPList[]> {
+         return new Promise<ISPList[]>((resolve) => {
+                 resolve(MockHttpClient._items);
+             });
+         }
+     }
