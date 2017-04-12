@@ -100,4 +100,34 @@ Next add the following private method that mocks the list retrieval inside the J
            }) as Promise<ISPLists>;
        }
 
-Save JQueryUIWebPart.ts
+Save JQueryUIWebPart.ts.
+
+# Retrieve List Data from SharePoint
+
+To retrieve List data from the current site you will need use SharePoint REST APIs to retrieve the lists and their respective data from the site, located at https://<tenant>.sharepoint.com/_api/web/lists.
+
+The SharePoint Framework includes a helper class `spHttpClient` to execute REST API requests against SharePoint.  It adds default headers, manages the digest needed for writes, and collects telemetry that helps the service to monitor the performance of an application.
+
+To use the spHttpClient helper class, you will first need to import them from the `@microsoft/sp-http module`.
+
+Open JQueryUIWebPart.ts if not already open and scroll to the top of the file.
+
+Copy and paste the following code just below `import MockHttpClient from './MockHttpClient';` :
+
+     import {
+       SPHttpClient,
+       SPHttpClientResponse   
+     } from '@microsoft/sp-http';
+
+Add the following private method to retrieve lists from SharePoint inside the JQueryUIWebPart class:
+
+     private _getListData(): Promise<ISPLists> {
+       return this.context.spHttpClient.get(this.context.pageContext.web.absoluteUrl + `/_api/web/lists?     $filter=Hidden eq false`, SPHttpClient.configurations.v1)
+         .then((response: SPHttpClientResponse) => {
+           return response.json();
+         });
+     }
+
+The method uses the spHttpClient helper class and issues a get request. It uses the ISPLists model and also applies a filter to not retrieve hidden lists.
+
+Save JQueryUIWebpart.ts.
