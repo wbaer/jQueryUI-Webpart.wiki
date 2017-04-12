@@ -217,6 +217,8 @@ Add the following private method inside the JQueryUIWebPart class:
 
       html += `</div>`;
 
+## Setup the base Accordion Widget Options
+
       // Set up base Accordion options
       const accordionOptions: JQueryUI.AccordionOptions = {
         header: "> div > h3",
