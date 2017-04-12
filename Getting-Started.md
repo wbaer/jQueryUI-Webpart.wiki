@@ -315,85 +315,87 @@ To provide a set of configurable jQueryUI effects and interactions, add the foll
 
 ## Apply a Stylesheet from jQueryUI.com
 
-  public constructor() {
-    super();
+    public constructor() {
+      super();
 
-    // Load remote stylesheet
-    SPComponentLoader.loadCss('//code.jquery.com/ui/1.12.0/themes/base/jquery-ui.css');
-  }
+      // Load remote stylesheet
+      SPComponentLoader.loadCss('//code.jquery.com/ui/1.12.0/themes/base/jquery-ui.css');
+    }
 
 # Render the List
 
-  public render(): void {
-    this._renderListAsync();
-  }
+   public render(): void {
+     this._renderListAsync();
+   }
 
 # Configure the Property Pane to host the Web Part Options
 
-  // Setup the Web Part Property Pane Dropdown options
-  private _dropdownOptions: IPropertyPaneDropdownOption[] = [];
-    public onInit<T>(): Promise<T> {
-      this._getLists()
-        .then((response) => {
-          this._dropdownOptions = response.value.map((list: ISPList) => {
-            return {
-              key: list.Title,
-              text: list.Title
-          };
+    // Setup the Web Part Property Pane Dropdown options
+    private _dropdownOptions: IPropertyPaneDropdownOption[] = [];
+      public onInit<T>(): Promise<T> {
+        this._getLists()
+          .then((response) => {
+            this._dropdownOptions = response.value.map((list: ISPList) => {
+              return {
+                key: list.Title,
+                text: list.Title
+            };
+          });
         });
-      });
-    return Promise.resolve();
-  }
+      return Promise.resolve();
+    }
 
-  protected get dataVersion(): Version {
-    return Version.parse('1.0');
-  }
+    protected get dataVersion(): Version {
+      return Version.parse('1.0');
+    }
 
-  // Set up core Property Pane options
-  protected getPropertyPaneConfiguration(): IPropertyPaneConfiguration {
-    return {
-      pages: [
-        {
-          header: {
-            description: strings.PropertyPaneDescription
-          },
-          groups: [
-            {  
-              groupName: strings.SharePointOptions,  
-              groupFields: [  
-                  PropertyPaneDropdown('list', {
-                    label: 'List',
-                    options: this._dropdownOptions
+    // Set up core Property Pane options
+    protected getPropertyPaneConfiguration(): IPropertyPaneConfiguration {
+      return {
+        pages: [
+          {
+            header: {
+              description: strings.PropertyPaneDescription
+            },
+            groups: [
+              {  
+                groupName: strings.SharePointOptions,  
+                groupFields: [  
+                    PropertyPaneDropdown('list', {
+                      label: 'List',
+                      options: this._dropdownOptions
+                    })
+                ]  
+              },  
+              {
+                groupName: strings.JQueryOptions,
+                groupFields: [
+                  PropertyPaneSlider('speed', {
+                    label: 'Animation Speed',
+                    min: 1,
+                    max: 500
+                  }),
+                  PropertyPaneToggle('resize', {
+	                  label: 'Resizable',
+                    onText: 'Enable',
+                    offText: 'Disable'
+                  }),
+                  PropertyPaneToggle('sort', {
+                    label: 'Sortable',
+                    onText: 'Enable',
+                    offText: 'Disable'
                   })
-              ]  
-            },  
-            {
-              groupName: strings.JQueryOptions,
-              groupFields: [
-                PropertyPaneSlider('speed', {
-                  label: 'Animation Speed',
-                  min: 1,
-                  max: 500
-                }),
-                PropertyPaneToggle('resize', {
-	                label: 'Resizable',
-                  onText: 'Enable',
-                  offText: 'Disable'
-                }),
-                PropertyPaneToggle('sort', {
-                  label: 'Sortable',
-                  onText: 'Enable',
-                  offText: 'Disable'
-                })
-              ]
-            }
-          ]
-        }
-      ]
-    };
+                ]
+              }
+            ]
+          }
+        ]
+      };
+    }
+    // Set Property Pane settings to non-reactive
+    protected get disableReactivePropertyChanges(): boolean {
+      return true;
+    }
   }
-  // Set Property Pane settings to non-reactive
-  protected get disableReactivePropertyChanges(): boolean {
-    return true;
-  }
-}
+
+Save and close JQueryUIWebPart.ts.
