@@ -219,6 +219,8 @@ Add the following private method inside the JQueryUIWebPart class:
 
 ## Setup the base Accordion Widget Options
 
+To configure the base Accordion widget options when the web part is initially rendered add the following code below the _renderList method:
+
       // Set up base Accordion options
       const accordionOptions: JQueryUI.AccordionOptions = {
         header: "> div > h3",
@@ -231,3 +233,106 @@ Add the following private method inside the JQueryUIWebPart class:
       };
 
 Save JQueryUIWebPart.ts.
+
+## Provide Configurable jQueryUI Effects and Interactions
+
+To provide a set of configurable jQueryUI effects and interactions, add the following code below the accordionOptions constructor:
+
+    // Set up configurable jQueryUI effects and interactions
+    if (this.properties.resize == false) {
+      jQuery(this.domElement).children('#accordion').accordion(accordionOptions);
+    } else {
+      jQuery(this.domElement).children('#accordion').accordion(accordionOptions).resizable({ghost: true, animate: true, autoHide: true, helper: 'ui-resizable-helper'});
+    }
+
+    if (this.properties.sort == false) {
+      jQuery(this.domElement).children('#accordion').accordion(accordionOptions);
+    } else {
+      jQuery(this.domElement).children('#accordion').accordion(accordionOptions).sortable();
+    }
+  }
+
+## Apply a Stylesheet from jQueryUI.com
+
+  public constructor() {
+    super();
+
+    // Load remote stylesheet
+    SPComponentLoader.loadCss('//code.jquery.com/ui/1.12.0/themes/base/jquery-ui.css');
+  }
+
+# Render the List
+
+  public render(): void {
+    this._renderListAsync();
+  }
+
+# Configure the Property Pane to host the Web Part Options
+
+  // Setup the Web Part Property Pane Dropdown options
+  private _dropdownOptions: IPropertyPaneDropdownOption[] = [];
+    public onInit<T>(): Promise<T> {
+      this._getLists()
+        .then((response) => {
+          this._dropdownOptions = response.value.map((list: ISPList) => {
+            return {
+              key: list.Title,
+              text: list.Title
+          };
+        });
+      });
+    return Promise.resolve();
+  }
+
+  protected get dataVersion(): Version {
+    return Version.parse('1.0');
+  }
+
+  // Set up core Property Pane options
+  protected getPropertyPaneConfiguration(): IPropertyPaneConfiguration {
+    return {
+      pages: [
+        {
+          header: {
+            description: strings.PropertyPaneDescription
+          },
+          groups: [
+            {  
+              groupName: strings.SharePointOptions,  
+              groupFields: [  
+                  PropertyPaneDropdown('list', {
+                    label: 'List',
+                    options: this._dropdownOptions
+                  })
+              ]  
+            },  
+            {
+              groupName: strings.JQueryOptions,
+              groupFields: [
+                PropertyPaneSlider('speed', {
+                  label: 'Animation Speed',
+                  min: 1,
+                  max: 500
+                }),
+                PropertyPaneToggle('resize', {
+	                label: 'Resizable',
+                  onText: 'Enable',
+                  offText: 'Disable'
+                }),
+                PropertyPaneToggle('sort', {
+                  label: 'Sortable',
+                  onText: 'Enable',
+                  offText: 'Disable'
+                })
+              ]
+            }
+          ]
+        }
+      ]
+    };
+  }
+  // Set Property Pane settings to non-reactive
+  protected get disableReactivePropertyChanges(): boolean {
+    return true;
+  }
+}
