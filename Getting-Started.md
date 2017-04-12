@@ -324,9 +324,9 @@ To provide a set of configurable jQueryUI effects and interactions, add the foll
 
 # Render the List
 
-   public render(): void {
-     this._renderListAsync();
-   }
+    public render(): void {
+      this._renderListAsync();
+    }
 
 # Configure the Property Pane to host the Web Part Options
 
@@ -368,34 +368,34 @@ To provide a set of configurable jQueryUI effects and interactions, add the foll
                 ]  
               },  
               {
-                groupName: strings.JQueryOptions,
-                groupFields: [
-                  PropertyPaneSlider('speed', {
-                    label: 'Animation Speed',
-                    min: 1,
-                    max: 500
-                  }),
-                  PropertyPaneToggle('resize', {
-	                  label: 'Resizable',
-                    onText: 'Enable',
-                    offText: 'Disable'
-                  }),
-                  PropertyPaneToggle('sort', {
-                    label: 'Sortable',
-                    onText: 'Enable',
-                    offText: 'Disable'
-                  })
-                ]
-              }
-            ]
-          }
-        ]
-      };
+                  groupName: strings.JQueryOptions,
+                  groupFields: [
+                    PropertyPaneSlider('speed', {
+                      label: 'Animation Speed',
+                      min: 1,
+                      max: 500
+                    }),
+                    PropertyPaneToggle('resize', {
+	                    label: 'Resizable',
+                      onText: 'Enable',
+                      offText: 'Disable'
+                    }),
+                    PropertyPaneToggle('sort', {
+                      label: 'Sortable',
+                      onText: 'Enable',
+                      offText: 'Disable'
+                    })
+                  ]
+                }
+              ]
+            }
+          ]
+        };
+      }
+      // Set Property Pane settings to non-reactive
+      protected get disableReactivePropertyChanges(): boolean {
+        return true;
+      }
     }
-    // Set Property Pane settings to non-reactive
-    protected get disableReactivePropertyChanges(): boolean {
-      return true;
-    }
-  }
 
 Save and close JQueryUIWebPart.ts.
