@@ -119,15 +119,24 @@ Copy and paste the following code just below `import MockHttpClient from './Mock
        SPHttpClientResponse   
      } from '@microsoft/sp-http';
 
-Add the following private method to retrieve lists from SharePoint inside the JQueryUIWebPart class:
+Add the following private method to retrieve List data from SharePoint inside the JQueryUIWebPart class:
 
      private _getListData(): Promise<ISPLists> {
-       return this.context.spHttpClient.get(this.context.pageContext.web.absoluteUrl + `/_api/web/lists?     $filter=Hidden eq false`, SPHttpClient.configurations.v1)
+       return this.context.spHttpClient.get(this.context.pageContext.web.absoluteUrl + `/_api/web/lists/GetByTitle('` + this.properties.list + `')/items`, SPHttpClient.configurations.v1)
          .then((response: SPHttpClientResponse) => {
            return response.json();
          });
      }
 
 The method uses the spHttpClient helper class and issues a get request. It uses the ISPLists model and also applies a filter to not retrieve hidden lists.
+
+Next, immediately following the _getListData() method above, add the following private method to retrieve a List of Lists from SharePoint inside the JQueryUIWebPart class:
+
+         private _getLists(): Promise<ISPLists> {
+         return this.context.spHttpClient.get(this.context.pageContext.web.absoluteUrl + `/_api/web/lists?$filter=Hidden eq false`, SPHttpClient.configurations.v1)
+           .then((response: Response) => {
+           return response.json();
+           });
+       }
 
 Save JQueryUIWebpart.ts.
